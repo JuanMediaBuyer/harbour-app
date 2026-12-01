@@ -211,7 +211,7 @@ final class BlockManager: ObservableObject {
         guard !isStarting else { return }
         refreshState()
         guard !isActive else { throw HarbourError.installFailed("A block is already running") }
-        guard (1...1440).contains(config.durationMinutes),
+        guard (1...10080).contains(config.durationMinutes),
               !(config.domains.isEmpty && config.apps.isEmpty),
               config.domains.allSatisfy(DomainValidation.isSafeDomain),
               config.apps.allSatisfy({ Safety.isBlockableAppPath($0.path) }) else {
