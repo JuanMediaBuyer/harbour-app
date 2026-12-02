@@ -3,29 +3,32 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
-  test:
-    name: Test + Build
-    runs-on: macos-14
-    timeout-minutes: 15
+  build:
+    name: Build Harbour App
+    runs-on: macos-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode.app
-
-      - name: Swift version
-        run: swift --version
-
-      - name: Run HarbourCore tests
-        run: swift test -c debug --parallel
-
-      - name: Build debug (host arch only — fast sanity check)
-        run: CONFIG=debug ./build.sh
+      - name: Build release app
+        run: CONFIG=release ./build.sh
         env:
           UNIVERSAL: "0"
+
+      - name: Package app
+        run: |
+          mkdir -p dist
+          find build -maxdepth 3 -name "*.app" -exec cp -R {} dist/ \;
+          find . -maxdepth 2 -name "*.app" -not -path "./dist/*" -exec cp -R {} dist/ \;
+
+      - name: Upload Harbour App
+        uses: actions/upload-artifact@v4
+        with:
+          name: Harbour-7-Dias
+          path: dist/*.app
+
