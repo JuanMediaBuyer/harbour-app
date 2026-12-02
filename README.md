@@ -1,4 +1,5 @@
-# Harbour Control
+# Harbour Control 
+
 
 A free, open-source macOS focus app by Igor Kotua. Block distracting websites and apps for 1 minute to 24 hours. The app has no early-cancel button; quitting the window does not end a block.
 
